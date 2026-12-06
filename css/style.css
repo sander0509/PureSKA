@@ -280,10 +280,10 @@ body.theme-green .icon-btn { background: rgba(255,255,255,.14); color: #f8f4ec; 
 .chips.filter button:hover, .chips.tabs button:hover { transform: translateY(-2px); background: #fff; }
 .chips.filter button.is-on, .chips.tabs button.is-on { background: var(--accent); color: #fff; }
 
-.bubble-cloud { position: relative; height: min(66vh, 600px); }
+.bubble-cloud { position: relative; width: min(100%, 70vh); aspect-ratio: 1; margin: 0 auto; }
 .cloud-bubble {
   position: absolute; border: 0; padding: 0; border-radius: 50%; background: #fff; overflow: visible;
-  width: var(--s); height: var(--s); left: var(--x); top: var(--y);
+  width: var(--s); aspect-ratio: 1; left: var(--x); top: var(--y);
   animation: bob var(--d, 7s) ease-in-out infinite; animation-delay: var(--dl, 0s);
 }
 .cloud-bubble .img { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .5s var(--bounce), box-shadow .4s; }
@@ -538,7 +538,7 @@ body.theme-green .icon-btn { background: rgba(255,255,255,.14); color: #f8f4ec; 
   .split.reverse > :first-child { order: 0; }
   .portals { height: 70vw; max-height: 460px; }
   .portal-badge { width: 84px; height: 84px; font-size: 1.5rem; }
-  .bubble-cloud { height: 105vw; max-height: 560px; }
+  .bubble-cloud { width: min(100%, 520px); }
   .cat-grid { grid-template-columns: repeat(2, 1fr); }
   .cat-tile:nth-child(even), .cat-tile:nth-child(even):hover { transform: none; }
   .cat-tile { aspect-ratio: 1; }

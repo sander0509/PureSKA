@@ -317,36 +317,26 @@
 
   /* ---------- Scène 2: bubbelwolk verzorging ---------- */
   const CLOUD = [
-    // key, foto, grootte, x, y
-    ['shampoo', 'shampoo-bar-kokos-standard.png', 30, 4, 4],
-    ['conditioner', 'conditioner-bar-lavendel-standard.png', 21, 36, 0],
-    ['body', 'body-bar-frangipani-standard.png', 25, 62, 6],
-    ['deo', 'deodorant-promo-jasmijn-standard.png', 22, 40, 30],
-    ['proef', '53665b0f-fdf9-41f7-b6d5-b333008b3a92-standard.png', 17, 82, 36],
-    ['haarmasker', 'img_8430-standard.jpg', 17, 10, 44],
-    ['zeep', 'acaacbca-7bbf-476b-a274-9288c6bb335e-standard.png', 20, 64, 52],
-    ['konjac', 'img_7805-standard.jpg', 16, 26, 64],
-    ['masker', 'groene-klei-standard.png', 15, 0, 74],
-    ['lip', 'foto-promo-lipbalm-vanille-standard.png', 14, 46, 70],
-    ['olie', 'img_6743-standard.jpg', 16, 80, 74],
-    ['accessoires', 'img_8443-standard.jpg', 12, 36, 86],
+    // key, foto, grootte (% van de breedte), x, y
+    ['shampoo', 'shampoo-bar-kokos-standard.png', 28, 2, 2],
+    ['conditioner', 'conditioner-bar-lavendel-standard.png', 20, 36, 0],
+    ['body', 'body-bar-frangipani-standard.png', 24, 64, 4],
+    ['deo', 'deodorant-promo-jasmijn-standard.png', 21, 34, 30],
+    ['proef', '53665b0f-fdf9-41f7-b6d5-b333008b3a92-standard.png', 16, 80, 38],
+    ['haarmasker', 'img_8430-standard.jpg', 17, 6, 42],
+    ['zeep', 'acaacbca-7bbf-476b-a274-9288c6bb335e-standard.png', 19, 59, 49],
+    ['konjac', 'img_7805-standard.jpg', 15, 28, 62],
+    ['masker', 'groene-klei-standard.png', 14, 3, 74],
+    ['lip', 'foto-promo-lipbalm-vanille-standard.png', 13, 46, 72],
+    ['olie', 'img_6743-standard.jpg', 15, 82, 70],
+    ['accessoires', 'img_8443-standard.jpg', 12, 64, 84],
   ];
   $('#careCloud').innerHTML = CLOUD.map(([k, f, s, x, y], i) => `
     <button class="cloud-bubble" data-shop="${k}" style="--s:${s}%;--x:${x}%;--y:${y}%;--d:${6 + (i % 4)}s;--dl:-${i * .7}s;--bx:${i % 2 ? -6 : 6}px">
       <span class="img"><img src="${img(f, 400)}" alt="" loading="lazy"></span>
       <span class="tag">${CATS[k].name}<small>${CATS[k].area} · ${productsIn(k).length} producten</small></span>
     </button>`).join('');
-  // de bubbels zijn vierkant: hoogte in % van de breedte van de wolk
-  function sizeCloud() {
-    const cloud = $('#careCloud');
-    const w = cloud.clientWidth;
-    $$('.cloud-bubble', cloud).forEach(b => {
-      const s = parseFloat(b.style.getPropertyValue('--s'));
-      const px = Math.min(w * s / 100, cloud.clientHeight * s / 100 * 1.25);
-      b.style.width = b.style.height = px + 'px';
-    });
-  }
-  addEventListener('resize', sizeCloud);
+
 
   /* ---------- Scène 3: geurenbar ---------- */
   const BAR_TAGS = {
@@ -612,7 +602,6 @@
   renderCart();
   setMode();
   desktopMQ.addEventListener('change', setMode);
-  sizeCloud();
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('shop/')) openShop(h.slice(5));
   else {
