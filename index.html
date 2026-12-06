@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PureSKA · Natuurlijk, Puur, Liefdevol</title>
+<meta name="description" content="Duurzaam schoonmaken met Ha-Ra en natuurlijke verzorging: shampoo bars, body bars, deodorant en meer. Gratis verzending vanaf € 70. Persoonlijk advies uit Oosterwolde.">
+<meta name="theme-color" content="#4f7d4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://primary.jwwb.nl">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-cream">
+
+<canvas id="bubbles" aria-hidden="true"></canvas>
+
+<!-- ============ Topbalk ============ -->
+<div class="usp-bar" role="note">
+  <div class="usp-track">
+    <span>🫧 Gratis verzending vanaf € 70</span>
+    <span>📦 Voor 17:00 besteld, volgende dag verzonden <small>(mits op voorraad)</small></span>
+    <span>💚 Meer dan 12 jaar ervaring &amp; persoonlijk advies</span>
+    <span aria-hidden="true">🫧 Gratis verzending vanaf € 70</span>
+    <span aria-hidden="true">📦 Voor 17:00 besteld, volgende dag verzonden <small>(mits op voorraad)</small></span>
+    <span aria-hidden="true">💚 Meer dan 12 jaar ervaring &amp; persoonlijk advies</span>
+  </div>
+</div>
+
+<header class="topbar">
+  <a href="#welkom" class="logo" data-goto="0" aria-label="PureSKA home">
+    <span class="logo-bubble" aria-hidden="true"></span><span>Pure<b>SKA</b></span>
+  </a>
+  <nav class="mainnav" aria-label="Hoofdmenu">
+    <a href="#schoon-huis" data-goto="1">Schoon huis</a>
+    <a href="#verzorging" data-goto="2">Verzorging</a>
+    <a href="#geurenbar" data-goto="3">Shampoo bars</a>
+    <a href="#pakketten" data-goto="4">Advies &amp; pakketten</a>
+    <a href="#verhaal" data-goto="5">Mijn verhaal</a>
+    <a href="#contact" data-goto="6">Contact</a>
+  </nav>
+  <div class="top-actions">
+    <button class="icon-btn" id="openSearch" aria-label="Zoeken">
+      <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="icon-btn" id="openShopAll" aria-label="Hele assortiment">
+      <svg viewBox="0 0 24 24" width="22" height="22"><rect x="4" y="4" width="6.5" height="6.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="3.25" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="3.25" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <button class="icon-btn cart-btn" id="openCart" aria-label="Winkelwagen">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 8h14l-1.3 10.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="dots" aria-label="Schermen">
+  <button data-goto="0" aria-label="Welkom"><span>Welkom</span></button>
+  <button data-goto="1" aria-label="Schoon huis"><span>Schoon huis</span></button>
+  <button data-goto="2" aria-label="Verzorging"><span>Verzorging</span></button>
+  <button data-goto="3" aria-label="Shampoo bars"><span>Shampoo bars</span></button>
+  <button data-goto="4" aria-label="Advies en pakketten"><span>Advies &amp; pakketten</span></button>
+  <button data-goto="5" aria-label="Mijn verhaal"><span>Mijn verhaal</span></button>
+  <button data-goto="6" aria-label="Contact"><span>Contact</span></button>
+</nav>
+
+<main id="stage">
+
+  <!-- ============ 0. Welkom ============ -->
+  <section class="scene scene-hero" id="welkom" data-theme="cream" aria-label="Welkom">
+    <div class="scene-inner">
+      <div class="hero-copy">
+        <p class="eyebrow" data-anim>Natuurlijk · Puur · Liefdevol</p>
+        <h1 data-anim>
+          <span class="line">Schoon huis.</span>
+          <span class="line accent">Pure verzorging.</span>
+        </h1>
+        <p class="lead" data-anim>Bij PureSKA komen duurzaam schoonmaken en natuurlijke verzorging samen. Producten die goed zijn voor jou, je huis en de planeet.</p>
+        <div class="hero-cta" data-anim>
+          <button class="btn" data-goto="1">Ontdek Ha-Ra</button>
+          <button class="btn btn-ghost" data-goto="2">Natuurlijke verzorging</button>
+        </div>
+        <p class="hint" data-anim><span class="mouse" aria-hidden="true"></span> <span class="hint-desk">Scroll of gebruik de pijltjes ·</span> <em>psst, je kunt de bubbels prikken</em></p>
+      </div>
+
+      <div class="portals" data-anim>
+        <button class="portal portal-hara" data-goto="1">
+          <span class="portal-img"><img src="https://primary.jwwb.nl/public/m/n/k/temp-oujpaouzzttwcrmkzzig/image-high-9cc3rh.png?enable-io=true&amp;width=700" alt="Ramen lappen met de Ha-Ra raamreiniger"></span>
+          <span class="portal-label"><small>Ha-Ra</small>Schoon huis</span>
+        </button>
+        <button class="portal portal-care" data-goto="2">
+          <span class="portal-img"><img src="https://primary.jwwb.nl/public/m/n/k/temp-oujpaouzzttwcrmkzzig/6ff45139-c976-4a5a-b42b-7f6ae6b1d792-high.png?enable-io=true&amp;width=700" alt="Natuurlijke zeep op een houten zeepplankje"></span>
+          <span class="portal-label"><small>Natuurlijk</small>Verzorging</span>
+        </button>
+        <span class="portal-badge" aria-hidden="true">12+<small>jaar ervaring</small></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 1. Schoon huis (Ha-Ra) ============ -->
+  <section class="scene scene-hara" id="schoon-huis" data-theme="blue" aria-label="Schoon huis met Ha-Ra">
+    <div class="scene-inner split">
+      <div class="split-copy">
+        <p class="eyebrow" data-anim>Ha-Ra producten</p>
+        <h2 data-anim>Een compleet andere manier van schoonmaken.</h2>
+        <p data-anim>Minder middelen, minder gedoe en een beter en langduriger resultaat. Duurzaam, snel en glanzend schoon, keer op keer. Sneller schoonmaken geeft meer tijd voor de dingen die echt leuker zijn.</p>
+        <ul class="favs" data-anim>
+          <li><button data-product="24711495"><b>De raamreiniger</b><span>De meest verkochte Ha-Ra raamreiniger voor streeploos schone ramen.</span></button></li>
+          <li><button data-shop="vloer"><b>Het dweilsysteem</b><span>Snel en makkelijk streeploos schoon, ideaal voor elk type vloer.</span></button></li>
+          <li><button data-product="23422967"><b>De kristaldoek</b><span>Onmisbaar voor glanzende kranen, kookplaten en spiegels.</span></button></li>
+        </ul>
+        <div class="row" data-anim>
+          <button class="btn" data-shop="hara">Bekijk alles van Ha-Ra</button>
+          <button class="btn btn-ghost" data-goto="6">Stel je vraag</button>
+        </div>
+      </div>
+      <div class="cat-grid" id="haraCats" data-anim></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. Verzorging ============ -->
+  <section class="scene scene-care" id="verzorging" data-theme="blush" aria-label="Natuurlijke verzorging">
+    <div class="scene-inner split reverse">
+      <div class="split-copy">
+        <p class="eyebrow" data-anim>Natuurlijke verzorging</p>
+        <h2 data-anim>Minder, maar beter.</h2>
+        <p data-anim>Handgemaakte bars en pure verzorging met ingrediënten die je begrijpt. Geen agressieve stoffen, geen overbodige rommel: alleen wat jouw huid en haar écht nodig hebben.</p>
+        <div class="chips static" data-anim>
+          <span>Sulfaatvrij</span><span>Vegan bars</span><span>Handgemaakt in Nederland</span><span>Aluminiumvrije deo</span><span>Plasticvrij</span>
+        </div>
+        <div class="row" data-anim>
+          <button class="btn" data-shop="care">Bekijk alle verzorging</button>
+          <button class="btn btn-ghost" data-goto="3">Vind jouw shampoo bar</button>
+        </div>
+      </div>
+      <div class="bubble-cloud" id="careCloud" data-anim></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. Geurenbar ============ -->
+  <section class="scene scene-bars" id="geurenbar" data-theme="sage" aria-label="Vind jouw shampoo bar">
+    <div class="scene-inner stack">
+      <div class="bars-head">
+        <div>
+          <p class="eyebrow" data-anim>De geurenbar</p>
+          <h2 data-anim>Vind jouw shampoo bar.</h2>
+        </div>
+        <ul class="facts" data-anim>
+          <li><b>65 g</b><span>vervangt 2 tot 3 flessen shampoo</span></li>
+          <li><b>± 70</b><span>wasbeurten per bar</span></li>
+          <li><b>0%</b><span>sulfaten, dierlijke ingrediënten en plastic verpakking</span></li>
+        </ul>
+      </div>
+      <div class="chips filter" id="barFilters" role="group" aria-label="Filter shampoo bars" data-anim>
+        <button class="is-on" data-f="all">Alle bars</button>
+        <button data-f="etherisch">🌿 Echte etherische olie</button>
+        <button data-f="puur">Zonder parfum</button>
+        <button data-f="grijs">Voor grijs &amp; blond haar</button>
+        <button data-f="gevoelig">Gevoelige hoofdhuid</button>
+        <button data-f="premium">Extra herstel</button>
+      </div>
+      <div class="carousel" data-anim>
+        <button class="car-btn prev" aria-label="Vorige">‹</button>
+        <div class="car-track" id="barTrack"></div>
+        <button class="car-btn next" aria-label="Volgende">›</button>
+      </div>
+      <div class="bars-foot" data-anim>
+        <p>Twijfel je nog? Probeer eerst een <button class="link" data-shop="proef">proefpakket vanaf € 6,95</button> met een mini shampoo bar én conditioner bar. Of combineer met een <button class="link" data-shop="conditioner">conditioner bar</button>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. Advies & pakketten ============ -->
+  <section class="scene scene-packs" id="pakketten" data-theme="cream" aria-label="Advies en pakketten">
+    <div class="scene-inner split">
+      <div class="split-copy">
+        <p class="eyebrow" data-anim>Advies &amp; pakketten</p>
+        <h2 data-anim>Van twijfel naar vertrouwen.</h2>
+        <p data-anim>Pakketten zoals ik ze zelf ook zou willen: logisch, eerlijk en zonder onnodige producten. Alles wat je nodig hebt, niets wat je niet nodig hebt.</p>
+        <ul class="values" data-anim>
+          <li><span>💬</span><b>Persoonlijk advies</b>Afgestemd op jouw situatie, voor de beste resultaten.</li>
+          <li><span>✔︎</span><b>Zorgvuldig geselecteerd</b>Alleen producten die écht werken.</li>
+          <li><span>✨</span><b>Eenvoudig &amp; effectief</b>Geen gedoe, direct naar een puurder leven.</li>
+        </ul>
+      </div>
+      <div class="packs">
+        <div class="pack-grid" id="packGrid" data-anim></div>
+        <div class="advice-card" data-anim>
+          <p><b>Advies op maat.</b> Strepen op de afzuigkap, kalk in de badkamer, of twijfel welke dweil bij jouw vloer past? Vertel me je situatie, dan zoek ik de beste oplossing.</p>
+          <div class="row">
+            <a class="btn btn-small" href="https://wa.me/31611372902" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-small btn-ghost" href="mailto:info@pureska.nl?subject=Vraag%20om%20advies">Mail</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. Mijn verhaal ============ -->
+  <section class="scene scene-story" id="verhaal" data-theme="sand" aria-label="Mijn verhaal">
+    <div class="scene-inner split">
+      <div class="story-visual" data-anim>
+        <div class="blob-photo">
+          <img src="https://primary.jwwb.nl/public/m/n/k/temp-oujpaouzzttwcrmkzzig/3ec54c61-502d-4bcf-bd42-1cfe472b4492-standard.png?enable-io=true&amp;width=700" alt="De eigenaar van PureSKA (foto van de huidige Over ons-pagina)">
+        </div>
+        <div class="name-game" aria-label="Pure staat voor puurheid. S, K en A zijn de initialen van Sander, Kevin en Amber.">
+          <span class="ng pure" tabindex="0">Pure<em>de puurheid van mijn producten</em></span>
+          <span class="ng" tabindex="0">S<em>ander</em></span>
+          <span class="ng" tabindex="0">K<em>evin</em></span>
+          <span class="ng" tabindex="0">A<em>mber</em></span>
+        </div>
+      </div>
+      <div class="split-copy">
+        <p class="eyebrow" data-anim>Mijn verhaal</p>
+        <h2 data-anim>Het begon met zo min mogelijk chemie.</h2>
+        <p data-anim>Mijn reis met Ha-Ra begon meer dan 12 jaar geleden. Schoonmaken was nooit mijn favoriete bezigheid, dus ik zocht een manier om het snel en efficiënt te doen met duurzame producten. Daarna wilde ik ook voor huidverzorging pure en natuurlijke opties vinden.</p>
+        <p data-anim>De naam? <b>Pure</b> staat voor de puurheid van mijn producten, en <b>SKA</b> zijn de initialen van mijn kinderen. Bij PureSKA krijg je geen marketingpraatjes, maar eerlijk advies en items die ik zelf gebruik en van harte aanbeveel.</p>
+        <figure class="quote" data-anim id="quoteBox">
+          <blockquote id="quoteText"></blockquote>
+          <figcaption id="quoteName"></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. Contact ============ -->
+  <section class="scene scene-contact" id="contact" data-theme="green" aria-label="Contact">
+    <div class="scene-inner split">
+      <div class="split-copy">
+        <p class="eyebrow" data-anim>Contact</p>
+        <h2 data-anim>Geen vraag is te klein.</h2>
+        <p data-anim>Twijfel je welk product bij je past, of wil je meer weten over de ingrediënten of het gebruik? Stuur me gerust een berichtje, ik denk graag met je mee.</p>
+        <div class="row" data-anim>
+          <a class="btn btn-light" href="https://wa.me/31611372902" target="_blank" rel="noopener">App me via WhatsApp</a>
+          <a class="btn btn-ghost-light" href="mailto:info@pureska.nl">info@pureska.nl</a>
+        </div>
+        <a class="blog-teaser" href="https://www.pureska.nl/blog" target="_blank" rel="noopener" data-anim>
+          <small>Uit de blog · 11 okt 2026</small>
+          <b>Waarom aluminiumvrije deodorant gebruiken?</b>
+          <span>Deodorant en anti-transpirant werken fundamenteel anders. Lees meer →</span>
+        </a>
+      </div>
+      <div class="contact-card" data-anim>
+        <dl>
+          <dt>Adres</dt><dd>Buttingasingel 42<br>8431 AZ Oosterwolde</dd>
+          <dt>Telefoon</dt><dd><a href="tel:+31611372902">06-11372902</a></dd>
+          <dt>E-mail</dt><dd><a href="mailto:info@pureska.nl">info@pureska.nl</a></dd>
+          <dt>Webshop</dt><dd>24/7 geopend</dd>
+          <dt>KvK</dt><dd>42031239</dd>
+        </dl>
+        <ul class="promises">
+          <li>Gratis verzending vanaf € 70</li>
+          <li>Voor 17:00 besteld, volgende dag verzonden (mits op voorraad)</li>
+        </ul>
+        <p class="copy">© 2026 PureSKA: Natuurlijk, Puur, Liefdevol</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ Shop-paneel ============ -->
+<div class="shop" id="shop" role="dialog" aria-modal="true" aria-labelledby="shopTitle" hidden>
+  <div class="shop-head">
+    <button class="close" data-close="shop" aria-label="Sluiten">×</button>
+    <div class="shop-title">
+      <p class="eyebrow" id="shopEyebrow">Assortiment</p>
+      <h2 id="shopTitle">Alles</h2>
+      <p class="shop-intro" id="shopIntro"></p>
+    </div>
+    <div class="shop-tools">
+      <label class="search"><span class="sr">Zoek een product</span>
+        <input type="search" id="shopSearch" placeholder="Zoek een product, geur of ingrediënt…" autocomplete="off">
+      </label>
+      <label class="sort"><span class="sr">Sorteer</span>
+        <select id="shopSort">
+          <option value="rec">Aanbevolen</option>
+          <option value="asc">Prijs (oplopend)</option>
+          <option value="desc">Prijs (aflopend)</option>
+          <option value="az">Naam A-Z</option>
+          <option value="sale">Aanbiedingen eerst</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips tabs" id="shopTabs" role="tablist"></div>
+  </div>
+  <div class="shop-body">
+    <div class="grid" id="shopGrid"></div>
+    <p class="empty" id="shopEmpty" hidden>Niets gevonden. Probeer een ander woord, of <a href="mailto:info@pureska.nl">vraag het me gewoon</a>.</p>
+  </div>
+</div>
+
+<!-- ============ Productdetail ============ -->
+<div class="modal" id="product" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden>
+  <div class="modal-card">
+    <button class="close" data-close="product" aria-label="Sluiten">×</button>
+    <div class="p-gallery">
+      <div class="p-main"><img id="pImg" alt=""></div>
+      <div class="p-thumbs" id="pThumbs"></div>
+    </div>
+    <div class="p-info">
+      <p class="eyebrow" id="pCat"></p>
+      <h3 id="pTitle"></h3>
+      <p class="price" id="pPrice"></p>
+      <p id="pNote"></p>
+      <div class="p-ing"><small>Belangrijkste ingrediënten &amp; kenmerken</small><p id="pIng"></p></div>
+      <div class="p-buy">
+        <div class="qty"><button data-q="-1" aria-label="Minder">−</button><input id="pQty" value="1" inputmode="numeric" aria-label="Aantal"><button data-q="1" aria-label="Meer">+</button></div>
+        <button class="btn" id="pAdd">In winkelwagen</button>
+      </div>
+      <p class="p-ship" id="pShip"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Winkelwagen ============ -->
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="cart-head">
+    <h3 id="cartTitle">Je mandje</h3>
+    <button class="close" data-close="cart" aria-label="Sluiten">×</button>
+  </div>
+  <div class="ship-meter">
+    <p id="shipText"></p>
+    <div class="meter"><span id="shipBar"></span></div>
+  </div>
+  <ul class="cart-items" id="cartItems"></ul>
+  <div class="cart-foot">
+    <p class="total"><span>Subtotaal</span><b id="cartTotal">€ 0,00</b></p>
+    <button class="btn btn-block" id="checkout">Afrekenen</button>
+    <p class="demo-note">Dit is een ontwerp: afrekenen is nog niet gekoppeld.</p>
+  </div>
+</aside>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
