@@ -189,7 +189,7 @@
     function resize() {
       dpr = Math.min(devicePixelRatio || 1, 2);
       W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
-      const n = Math.round(Math.min(26, Math.max(10, innerWidth * innerHeight / 60000)));
+      const n = Math.round(Math.min(14, Math.max(7, innerWidth * innerHeight / 100000)));
       while (list.length < n) list.push(make(true));
       list.length = n;
     }
@@ -321,29 +321,23 @@
     <button class="cat-tile" data-shop="${k}">
       <img class="main" src="${img(a, 500)}" alt="" loading="lazy">
       <img class="alt" src="${img(b, 500)}" alt="" loading="lazy">
-      <span class="label"><b>${CATS[k].name}</b><small>${productsIn(k).length} producten · vanaf ${euro(fromPrice(k))}</small></span>
+      <span class="label"><b>${CATS[k].name}</b><small>vanaf ${euro(fromPrice(k))}</small></span>
     </button>`).join('');
 
-  /* ---------- Scène 2: bubbelwolk verzorging ---------- */
-  const CLOUD = [
-    // key, foto, grootte (% van de breedte), x, y
-    ['shampoo', 'shampoo-bar-kokos-standard.png', 28, 2, 2],
-    ['conditioner', 'conditioner-bar-lavendel-standard.png', 20, 36, 0],
-    ['body', 'body-bar-frangipani-standard.png', 24, 64, 4],
-    ['deo', 'deodorant-promo-jasmijn-standard.png', 21, 34, 30],
-    ['proef', '53665b0f-fdf9-41f7-b6d5-b333008b3a92-standard.png', 16, 80, 38],
-    ['haarmasker', 'img_8430-standard.jpg', 17, 6, 42],
-    ['zeep', 'acaacbca-7bbf-476b-a274-9288c6bb335e-standard.png', 19, 59, 49],
-    ['konjac', 'img_7805-standard.jpg', 15, 28, 62],
-    ['masker', 'groene-klei-standard.png', 14, 3, 74],
-    ['lip', 'foto-promo-lipbalm-vanille-standard.png', 13, 46, 72],
-    ['olie', 'img_6743-standard.jpg', 15, 82, 70],
-    ['accessoires', 'img_8443-standard.jpg', 12, 64, 84],
+  /* ---------- Scène 2: verzorging categorieën ---------- */
+  const CARE_TILES = [
+    ['shampoo', 'shampoo-bar-kokos-standard.png'],
+    ['conditioner', 'conditioner-bar-lavendel-standard.png'],
+    ['body', 'body-bar-frangipani-standard.png'],
+    ['deo', 'deodorant-promo-jasmijn-standard.png'],
+    ['proef', '53665b0f-fdf9-41f7-b6d5-b333008b3a92-standard.png'],
+    ['masker', 'groene-klei-standard.png'],
   ];
-  $('#careCloud').innerHTML = CLOUD.map(([k, f, s, x, y], i) => `
-    <button class="cloud-bubble" data-shop="${k}" style="--s:${s}%;--x:${x}%;--y:${y}%;--d:${6 + (i % 4)}s;--dl:-${i * .7}s;--bx:${i % 2 ? -6 : 6}px">
-      <span class="img"><img src="${img(f, 400)}" alt="" loading="lazy"></span>
-      <span class="tag">${CATS[k].name}<small>${CATS[k].area} · ${productsIn(k).length} producten</small></span>
+  $('#careCats').innerHTML = CARE_TILES.map(([k, a]) => `
+    <button class="cat-tile" data-shop="${k}">
+      <img class="main" src="${img(a, 500)}" alt="" loading="lazy">
+      <img class="alt" src="${img(productsIn(k)[1]?.img || a, 500)}" alt="" loading="lazy">
+      <span class="label"><b>${CATS[k].name}</b><small>vanaf ${euro(fromPrice(k))}</small></span>
     </button>`).join('');
 
 
@@ -436,58 +430,48 @@
   }
   showQuote();
   setInterval(() => { if (!document.hidden) showQuote(); }, 7000);
-  // PureSKA-naamspel: even "uitklappen" als de scène in beeld komt
-  new MutationObserver(() => {
-    const ng = $('.name-game');
-    if (scenes[5].classList.contains('is-active') && !ng.dataset.played) {
-      ng.dataset.played = 1;
-      setTimeout(() => ng.classList.add('play'), 900);
-      setTimeout(() => ng.classList.remove('play'), 3800);
-    }
-  }).observe(scenes[5], { attributes: true, attributeFilter: ['class'] });
 
   /* ==========================================================================
      Shop-paneel
      ========================================================================== */
-  const shop = $('#shop'), grid = $('#shopGrid'), search = $('#shopSearch'), sortSel = $('#shopSort'), tabs = $('#shopTabs');
-  const state = { group: 'all', cat: null, q: '', sort: 'rec' };
+  const shop = $('#shop'), grid = $('#shopGrid'), search = $('#shopSearch'), sortSel = $('#shopSort');
+  const state = { key: 'all', q: '', sort: 'rec' };
 
   function openShop(key, ev, focusSearch) {
     closeSimple();
-    const isCat = !!CATS[key];
-    state.group = isCat ? CATS[key].group : key;
-    state.cat = isCat && CATS[key].group !== 'pakketten' ? key : null;
+    state.key = CATS[key] || GROUPS[key] ? key : 'all';
     state.q = ''; search.value = '';
     if (ev && ev.clientX) { shop.style.setProperty('--cx', ev.clientX + 'px'); shop.style.setProperty('--cy', ev.clientY + 'px'); }
     else { shop.style.setProperty('--cx', '100%'); shop.style.setProperty('--cy', '0%'); }
-    renderTabs(); renderShop();
+    renderNav(); renderShop();
     shop.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => shop.classList.add('show')));
     bubbles.pause(true);
     history.replaceState(null, '', '#shop/' + key);
     if (focusSearch) setTimeout(() => search.focus(), 400);
   }
-  function renderTabs() {
-    const g = GROUPS[state.group];
-    const keys = state.group === 'all' ? ['hara', 'care', 'pakketten'] : g.cats.length > 1 ? g.cats : [];
-    tabs.innerHTML = keys.length ? `<button data-tab="" class="${!state.cat ? 'is-on' : ''}">Alles</button>` +
-      keys.map(k => `<button data-tab="${k}" class="${state.cat === k ? 'is-on' : ''}">${(CATS[k] || GROUPS[k]).name}</button>`).join('') : '';
+  const NAV = [
+    [null, [['all', 'Alles'], ['sale', 'Aanbiedingen'], ['pakketten', 'Pakketten']]],
+    ['Schoon huis', [['hara', 'Alle Ha-Ra'], ...GROUPS.hara.cats.map(k => [k, CATS[k].name])]],
+    ['Verzorging', [['care', 'Alle verzorging'], ...GROUPS.care.cats.map(k => [k, CATS[k].name])]],
+  ];
+  function renderNav() {
+    $('#shopNav').innerHTML = NAV.map(([h, items]) => `<div class="nav-group">${h ? `<p>${h}</p>` : ''}${items.map(([k, n]) =>
+      `<button data-nav="${k}" class="${state.key === k ? 'is-on' : ''}">${n}<span>${productsIn(k).length}</span></button>`).join('')}</div>`).join('');
+    const on = $('#shopNav .is-on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
-  tabs.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    const k = b.dataset.tab;
-    if (state.group === 'all' && k) { state.group = k; state.cat = null; renderTabs(); }
-    else state.cat = k || null;
-    $$('button', tabs).forEach(x => x.classList.toggle('is-on', x.dataset.tab === (state.cat || '')));
-    renderShop();
+  $('#shopNav').addEventListener('click', e => {
+    const b = e.target.closest('[data-nav]'); if (!b) return;
+    state.key = b.dataset.nav; state.q = ''; search.value = '';
+    renderNav(); renderShop();
   });
   function renderShop() {
-    const g = GROUPS[state.group], c = state.cat && CATS[state.cat];
+    const c = CATS[state.key], g = c ? GROUPS[c.group] : GROUPS[state.key];
     $('#shopEyebrow').textContent = c ? g.name : g.eyebrow;
     $('#shopTitle').textContent = c ? c.name : g.name;
     $('#shopIntro').textContent = c ? c.intro : g.intro;
     const q = norm(state.q.trim());
-    let list = PRODUCTS.filter(p => state.cat ? inCat(p, state.cat) : inGroup(p, state.group));
+    let list = productsIn(state.key);
     if (q) {
       const words = q.split(/\s+/);
       list = PRODUCTS.filter(p => {
@@ -505,7 +489,7 @@
     grid.innerHTML = '';
     list.forEach((p, i) => { const el = card(p); el.style.animationDelay = Math.min(i, 16) * 30 + 'ms'; grid.appendChild(el); });
     $('#shopEmpty').hidden = list.length > 0;
-    $('.shop-body').scrollTop = 0;
+    $('.shop-main').scrollTop = 0;
   }
   let st;
   search.addEventListener('input', () => { clearTimeout(st); st = setTimeout(() => { state.q = search.value; renderShop(); }, 140); });
