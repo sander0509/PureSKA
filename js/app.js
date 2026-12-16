@@ -63,7 +63,7 @@
 
   // Alleen bij deze categorieën heeft elk product een eigen, gecontroleerde tekst en ingrediëntenlijst.
   // Bij de rest staat in products.js een categorietekst; die tonen we als "Over <categorie>" en niet als productkenmerk.
-  const OWN_TEXT = ['shampoo', 'conditioner', 'body', 'zeep', 'proef', 'pakketten'];
+  const OWN_TEXT = ['shampoo', 'conditioner', 'body', 'zeep', 'proef'];
   const hasOwnText = p => p.c.some(c => OWN_TEXT.includes(c));
 
   /* ---------- Klantreacties: letterlijk van pureska.nl (team-nacht/quotes-letterlijk.md) ---------- */
@@ -89,12 +89,31 @@
   /* ==========================================================================
      Fotokader: kies per foto "vullen" (vierkant) of "volledig tonen" (de rest)
      ========================================================================== */
+  // Regels (team-professioneler/huisstijl-specificatie.md §8 + kwaliteitscontrole fase 2):
+  // - productdetail en miniaturen: altijd volledig tonen, nooit bijsnijden
+  // - vierkant: vullen
+  // - staand (sfeerfoto, product in het midden): vullen, er valt alleen boven en onder een strook af
+  // - liggend (Ha-Ra packshots, dweilen met maatlabel, uitlegfoto's met tekst): volledig tonen
+  // - staat de hoofdfoto niet vierkant maar de tweede foto wel: wissel ze in de kaart om
+  const ratio = el => el.naturalWidth / el.naturalHeight;
+  const isSquare = r => r >= 0.9 && r <= 1.1;
   function fitImage(el) {
     if (!el.naturalWidth) return;
-    const r = el.naturalWidth / el.naturalHeight;
+    const r = ratio(el);
     const always = el.closest('.p-main, .p-thumbs, [data-fit="contain"]');
-    const square = r >= 0.9 && r <= 1.1;
-    el.classList.toggle('fit-contain', !!always || !square);
+    const contain = !!always || r > 1.1;
+    el.classList.toggle('fit-contain', contain);
+    el.classList.toggle('landscape', contain && r > 1.1);
+    maybeSwap(el.closest('.photo'));
+  }
+  function maybeSwap(box) {
+    if (!box || box.dataset.swapped || !box.closest('.card')) return;
+    const main = box.querySelector('img.main'), alt = box.querySelector('img.alt');
+    if (!main || !alt || !main.naturalWidth || !alt.naturalWidth) return;
+    if (!isSquare(ratio(main)) && isSquare(ratio(alt))) {
+      box.dataset.swapped = '1';
+      const m = main.src; main.src = alt.src; alt.src = m;
+    }
   }
   document.addEventListener('load', e => {
     if (e.target.tagName === 'IMG' && e.target.closest('.photo')) fitImage(e.target);
@@ -108,7 +127,7 @@
     el.classList.add('broken');
     if (!el.classList.contains('alt')) el.closest('.photo').classList.add('no-img');
   }, true);
-  const photo = (main, alt, w, label = '') => `<span class="photo">
+  const photo = (main, alt, w, label = '', fit = '') => `<span class="photo"${fit ? ` data-fit="${fit}"` : ''}>
       <img class="main" src="${img(main, w)}" alt="${esc(label)}" loading="lazy" decoding="async" width="${w}" height="${w}">
       ${alt ? `<img class="alt" src="${img(alt, w)}" alt="" loading="lazy" decoding="async" width="${w}" height="${w}">` : ''}
     </span>`;
@@ -144,7 +163,7 @@
      Bellen: alleen in de hero, achter de tekst, rustig
      ========================================================================== */
   (() => {
-    const cv = $('#bubbles'), hero = $('.hero'), copy = $('.hero-copy');
+    const cv = $('#bubbles'), hero = $('.hero'), zones = [$('.hero-copy'), ...$$('.hero-cap')];
     if (!cv || reduceMotion) return;
     const ctx = cv.getContext('2d');
     const TINT = ['#9fd3c7', '#c6b6ef', '#cfe3c6'];
@@ -172,14 +191,14 @@
     function tick(t) {
       if (visible && !document.hidden) {
         ctx.clearRect(0, 0, W, H);
-        const hr = hero.getBoundingClientRect(), cr = copy.getBoundingClientRect();
-        const L = (cr.left - hr.left) * dpr, T = (cr.top - hr.top) * dpr, R = (cr.right - hr.left) * dpr, B = (cr.bottom - hr.top) * dpr;
+        const hr = hero.getBoundingClientRect();
+        const rects = zones.map(z => { const c = z.getBoundingClientRect(); return [(c.left - hr.left) * dpr, (c.top - hr.top) * dpr, (c.right - hr.left) * dpr, (c.bottom - hr.top) * dpr]; });
         for (const b of list) {
           b.y -= b.vy; b.x += Math.sin(t / 1000 * b.sw + b.ph) * .25 * dpr;
           if (b.y < -b.r * 2) Object.assign(b, make(false));
           // Nooit over tekst of knoppen: vervaag zodra een bel de tekstkolom nadert
-          const dx = Math.max(L - b.x, 0, b.x - R), dy = Math.max(T - b.y, 0, b.y - B);
-          ctx.globalAlpha = Math.min(1, Math.max(0, (Math.hypot(dx, dy) - b.r) / (32 * dpr)));
+          const d = Math.min(...rects.map(([L, T, R, B]) => Math.hypot(Math.max(L - b.x, 0, b.x - R), Math.max(T - b.y, 0, b.y - B))));
+          ctx.globalAlpha = Math.min(1, Math.max(0, (d - b.r) / (32 * dpr)));
           if (ctx.globalAlpha > 0) draw(b);
         }
         ctx.globalAlpha = 1;
@@ -203,13 +222,13 @@
     const el = document.createElement('article');
     el.className = 'card';
     el.dataset.id = p.id;
-    const alt = p.alt[0];
+    // Vloer: de tweede foto's zijn close-ups/screenshots in een andere stijl; die alleen in het productdetail.
+    const alt = p.c.includes('vloer') ? null : p.alt[0];
     const badge = p.o ? `<span class="badge sale">${discountLabel(p)}</span>` : opts.badge ? `<span class="badge">${esc(opts.badge)}</span>` : '';
-    const reveal = !alt && hasOwnText(p) && p.k ? `<span class="reveal">${esc(p.k)}</span>` : '';
     el.innerHTML = `
       ${badge}
       <button class="media" aria-label="Bekijk ${esc(p.t)}">
-        ${photo(p.img, alt, 600, p.t)}${reveal}
+        ${photo(p.img, alt, 600, p.t, p.c.includes('olie') ? 'contain' : '')}
       </button>
       <div class="body">
         <button class="name">${esc(p.t)}</button>
@@ -231,7 +250,13 @@
     const b = e.target.closest('[data-product]');
     if (b) { openProduct(+b.dataset.product); return; }
     const s = e.target.closest('[data-shop]');
-    if (s) { e.preventDefault(); closeMenu(); closeModals(); go('shop/' + s.dataset.shop); return; }
+    if (s) {
+      e.preventDefault(); closeMenu();
+      const key = 'shop/' + s.dataset.shop;
+      if (history.state?.layer) { closeModals(true); history.replaceState(null, '', '#' + key); route(true); }
+      else go(key);
+      return;
+    }
     const h = e.target.closest('[data-home]');
     if (h) { e.preventDefault(); closeMenu(); go(''); scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); return; }
     const a = e.target.closest('a[data-scroll]');
@@ -536,32 +561,36 @@
   const scrim = $('#scrim');
   const LAYERS = ['product', 'cart', 'quiz', 'guide', 'thanks'].map(id => $('#' + id));
   let lastFocus = null;
+  // Terugknop (vooral op mobiel) sluit een open venster in plaats van de pagina eronder te wisselen
   function openLayer(el) {
     LAYERS.forEach(l => l !== el && l.classList.contains('show') && hideLayer(l, true));
+    if (!history.state?.layer) history.pushState({ layer: 1 }, '');
     if (!el.classList.contains('show')) lastFocus = document.activeElement;
     el.hidden = false; scrim.hidden = false;
     document.documentElement.style.overflow = 'hidden';
     requestAnimationFrame(() => { el.classList.add('show'); scrim.classList.add('show'); });
     setTimeout(() => $('.close', el)?.focus(), 60);
   }
-  function hideLayer(el, keepScrim) {
+  function hideLayer(el, keepScrim, fromHistory) {
     el.classList.remove('show');
     setTimeout(() => { if (!el.classList.contains('show')) el.hidden = true; }, 400);
     if (!keepScrim) {
+      if (history.state?.layer && !fromHistory) history.back();
       scrim.classList.remove('show');
       document.documentElement.style.overflow = '';
       setTimeout(() => { if (!LAYERS.some(l => l.classList.contains('show'))) scrim.hidden = true; }, 400);
       if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
     }
   }
-  function closeModals() { LAYERS.forEach(l => l.classList.contains('show') && hideLayer(l)); }
+  function closeModals(fromHistory) { LAYERS.forEach(l => l.classList.contains('show') && hideLayer(l, false, fromHistory)); }
+  addEventListener('popstate', () => { if (LAYERS.some(l => l.classList.contains('show'))) closeModals(true); });
   document.addEventListener('click', e => {
     const c = e.target.closest('[data-close]'); if (c) { hideLayer($('#' + c.dataset.close)); return; }
     if (e.target.closest('[data-guide]')) { openLayer($('#guide')); return; }
     const q = e.target.closest('[data-quiz]');
     if (q) { closeMenu(); startQuiz(q.dataset.quiz); }
   });
-  scrim.addEventListener('click', closeModals);
+  scrim.addEventListener('click', () => closeModals());
   LAYERS.forEach(l => l.addEventListener('click', e => { if (e.target === l) hideLayer(l); }));
   addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
@@ -651,7 +680,7 @@
       if (n) profile.name = n.charAt(0).toUpperCase() + n.slice(1);
       showResult();
     });
-    setTimeout(() => $('#qName').focus(), 60);
+    setTimeout(() => $('#qName')?.focus(), 60);
   }
   function showResult() {
     const pick = qState.pick, main = BY_ID[pick.id];

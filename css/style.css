@@ -165,8 +165,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: roun
 
 /* ---------- Foto-kader: één systeem voor elke productfoto ---------- */
 .photo { position: relative; aspect-ratio: 1; background: var(--photo-bg); border-radius: var(--r-16); overflow: hidden; display: block; }
-.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.photo img.fit-contain { object-fit: contain; padding: 6%; mix-blend-mode: multiply; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; mix-blend-mode: multiply; }
+.photo img.fit-contain { object-fit: contain; padding: 6%; }
+.photo img.fit-contain.landscape { padding: 2%; }
 .p-main.photo img.fit-contain { padding: 4%; }
 .photo img.alt { opacity: 0; transition: opacity var(--t-base) var(--ease); }
 .photo img.broken { display: none; }
@@ -236,9 +237,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: roun
 .add:hover span { background: var(--cta-hover); }
 .add.done span { background: var(--brand); }
 @media (hover: hover) {
-  .card:hover { box-shadow: var(--shadow-2); transform: translateY(-2px); }
+  .card:hover { box-shadow: var(--shadow-2); }
   .card.hovering .photo img.alt { opacity: 1; }
-  .card.hovering .reveal { opacity: 1; }
 }
 
 /* ---------- Pakketten ---------- */
