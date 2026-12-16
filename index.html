@@ -22,9 +22,11 @@
     <span>🫧 Gratis verzending vanaf € 70</span>
     <span>📦 Voor 17:00 besteld, volgende dag verzonden <small>(mits op voorraad)</small></span>
     <span>💚 Meer dan 12 jaar ervaring &amp; persoonlijk advies</span>
+    <span>🔓 Bestellen zonder account · iDEAL | Wero of Bancontact</span>
     <span aria-hidden="true">🫧 Gratis verzending vanaf € 70</span>
     <span aria-hidden="true">📦 Voor 17:00 besteld, volgende dag verzonden <small>(mits op voorraad)</small></span>
     <span aria-hidden="true">💚 Meer dan 12 jaar ervaring &amp; persoonlijk advies</span>
+    <span aria-hidden="true">🔓 Bestellen zonder account · iDEAL | Wero of Bancontact</span>
   </div>
 </div>
 
@@ -73,16 +75,26 @@
   <section class="scene scene-hero" id="welkom" data-theme="cream" aria-label="Welkom">
     <div class="scene-inner">
       <div class="hero-copy">
-        <p class="eyebrow" data-anim>Natuurlijk · Puur · Liefdevol</p>
+        <p class="eyebrow" data-anim id="heroEyebrow">Natuurlijk · Puur · Liefdevol</p>
         <h1 data-anim>
           <span class="line">Schoon huis.</span>
           <span class="line accent">Pure verzorging.</span>
         </h1>
-        <p class="lead" data-anim>Bij PureSKA komen duurzaam schoonmaken en natuurlijke verzorging samen. Producten die goed zijn voor jou, je huis en de planeet.</p>
+        <p class="lead" data-anim>Sneller schoon, meer tijd voor de dingen die écht leuker zijn. Zonder agressieve chemie in je huis of op je huid. Goed voor jou, je gezin en de planeet.</p>
         <div class="hero-cta" data-anim>
-          <button class="btn" data-goto="1">Ontdek Ha-Ra</button>
-          <button class="btn btn-ghost" data-goto="2">Natuurlijke verzorging</button>
+          <button class="btn btn-cta" data-shop="all">Bekijk de webshop</button>
+          <button class="btn-plus" data-quiz>Twijfel je? <b>Doe de keuzehulp</b> <small>3 vragen · 30 sec</small></button>
         </div>
+        <div class="resume" id="quizResume" hidden data-anim></div>
+        <ul class="trust-row" data-anim>
+          <li>Gratis verzending vanaf € 70</li>
+          <li>Bestellen zonder account</li>
+          <li>Voor 17:00 besteld, volgende dag verzonden <small>(mits op voorraad)</small></li>
+        </ul>
+        <figure class="mini-quote" data-anim>
+          <blockquote>“De producten van PureSKA hebben mijn dagelijkse routine volledig veranderd. Een echte aanrader!”</blockquote>
+          <figcaption>Lisa Martens, tevreden klant</figcaption>
+        </figure>
         <p class="hint" data-anim><span class="mouse" aria-hidden="true"></span> <span class="hint-desk">Scroll of gebruik de pijltjes ·</span> <em>psst, je kunt de bubbels prikken</em></p>
       </div>
 
@@ -106,15 +118,16 @@
       <div class="split-copy">
         <p class="eyebrow" data-anim>Ha-Ra producten</p>
         <h2 data-anim>Een compleet andere manier van schoonmaken.</h2>
-        <p data-anim>Minder middelen, minder gedoe en een beter en langduriger resultaat. Duurzaam, snel en glanzend schoon, keer op keer. Sneller schoonmaken geeft meer tijd voor de dingen die echt leuker zijn.</p>
+        <p data-anim>Minder middelen, minder gedoe en een beter en langduriger resultaat. <b>Het is makkelijk:</b> voor je ramen heb je enkel water en een druppel verzorgingsmiddel nodig. <b>Het levert je op:</b> duurzaam, snel en glanzend schoon, keer op keer. En sneller schoonmaken geeft meer tijd voor de dingen die echt leuker zijn.</p>
+        <p class="avoid" data-anim>Wat je voorkomt: strepen op je ramen, een kast vol flessen en agressieve chemicaliën in huis.</p>
         <ul class="favs" data-anim>
           <li><button data-product="24711495"><b>De raamreiniger</b><span>De meest verkochte Ha-Ra raamreiniger voor streeploos schone ramen.</span></button></li>
           <li><button data-shop="vloer"><b>Het dweilsysteem</b><span>Snel en makkelijk streeploos schoon, ideaal voor elk type vloer.</span></button></li>
           <li><button data-product="23422967"><b>De kristaldoek</b><span>Onmisbaar voor glanzende kranen, kookplaten en spiegels.</span></button></li>
         </ul>
         <div class="row" data-anim>
-          <button class="btn" data-shop="hara">Bekijk alles van Ha-Ra</button>
-          <button class="btn btn-ghost" data-goto="6">Stel je vraag</button>
+          <button class="btn btn-cta" data-shop="hara">Bekijk alles van Ha-Ra</button>
+          <button class="btn-plus" data-quiz="huis">Welk product past bij jou? <b>Keuzehulp</b></button>
         </div>
       </div>
       <div class="cat-grid" id="haraCats" data-anim></div>
@@ -128,12 +141,13 @@
         <p class="eyebrow" data-anim>Natuurlijke verzorging</p>
         <h2 data-anim>Minder, maar beter.</h2>
         <p data-anim>Handgemaakte bars en pure verzorging met ingrediënten die je begrijpt. Geen agressieve stoffen, geen overbodige rommel: alleen wat jouw huid en haar écht nodig hebben.</p>
+        <p class="avoid" data-anim>Eén shampoo bar vervangt 2 tot 3 plastic flessen shampoo. Eén body bar vervangt 3 flessen douchegel.</p>
         <div class="chips static" data-anim>
           <span>Sulfaatvrij</span><span>Vegan bars</span><span>Handgemaakt in Nederland</span><span>Aluminiumvrije deo</span><span>Plasticvrij</span>
         </div>
         <div class="row" data-anim>
-          <button class="btn" data-shop="care">Bekijk alle verzorging</button>
-          <button class="btn btn-ghost" data-goto="3">Vind jouw shampoo bar</button>
+          <button class="btn btn-cta" data-shop="care">Bekijk alle verzorging</button>
+          <button class="btn-plus" data-quiz="haar">Welke bar past bij jou? <b>Keuzehulp</b></button>
         </div>
       </div>
       <div class="bubble-cloud" id="careCloud" data-anim></div>
@@ -168,7 +182,7 @@
         <button class="car-btn next" aria-label="Volgende">›</button>
       </div>
       <div class="bars-foot" data-anim>
-        <p>Twijfel je nog? Probeer eerst een <button class="link" data-shop="proef">proefpakket vanaf € 6,95</button> met een mini shampoo bar én conditioner bar. Of combineer met een <button class="link" data-shop="conditioner">conditioner bar</button>.</p>
+        <p>Twijfel je nog? Probeer eerst een <button class="link" data-shop="proef">proefpakket van € 6,95</button> met een mini shampoo bar én conditioner bar. <span class="gift">🎁 Gratis: <button class="link" data-guide>zo stap je over op een shampoo bar</button></span></p>
       </div>
     </div>
   </section>
@@ -179,7 +193,7 @@
       <div class="split-copy">
         <p class="eyebrow" data-anim>Advies &amp; pakketten</p>
         <h2 data-anim>Van twijfel naar vertrouwen.</h2>
-        <p data-anim>Pakketten zoals ik ze zelf ook zou willen: logisch, eerlijk en zonder onnodige producten. Alles wat je nodig hebt, niets wat je niet nodig hebt.</p>
+        <p data-anim>Pakketten zoals ik ze zelf ook zou willen: logisch, eerlijk en zonder onnodige producten. Alles wat je nodig hebt, niets wat je niet nodig hebt. Je hoeft niet meer zelf te zoeken, dat heb ik al gedaan.</p>
         <ul class="values" data-anim>
           <li><span>💬</span><b>Persoonlijk advies</b>Afgestemd op jouw situatie, voor de beste resultaten.</li>
           <li><span>✔︎</span><b>Zorgvuldig geselecteerd</b>Alleen producten die écht werken.</li>
@@ -187,11 +201,13 @@
         </ul>
       </div>
       <div class="packs">
-        <div class="pack-grid" id="packGrid" data-anim></div>
+        <p class="tiers-title" data-anim>Begin met natuurlijke haarverzorging. Kies jouw start:</p>
+        <div class="tiers" id="tiers" data-anim></div>
+        <p class="tiers-more" data-anim>Liever een schoon huis? <button class="link" data-shop="pakketten">Bekijk de Ha-Ra sets en alle pakketten</button></p>
         <div class="advice-card" data-anim>
           <p><b>Advies op maat.</b> Strepen op de afzuigkap, kalk in de badkamer, of twijfel welke dweil bij jouw vloer past? Vertel me je situatie, dan zoek ik de beste oplossing.</p>
           <div class="row">
-            <a class="btn btn-small" href="https://wa.me/31611372902" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-small btn-ghost" href="https://wa.me/31611372902" target="_blank" rel="noopener">WhatsApp</a>
             <a class="btn btn-small btn-ghost" href="mailto:info@pureska.nl?subject=Vraag%20om%20advies">Mail</a>
           </div>
         </div>
@@ -218,6 +234,7 @@
         <h2 data-anim>Het begon met zo min mogelijk chemie.</h2>
         <p data-anim>Mijn reis met Ha-Ra begon meer dan 12 jaar geleden. Schoonmaken was nooit mijn favoriete bezigheid, dus ik zocht een manier om het snel en efficiënt te doen met duurzame producten. Daarna wilde ik ook voor huidverzorging pure en natuurlijke opties vinden.</p>
         <p data-anim>De naam? <b>Pure</b> staat voor de puurheid van mijn producten, en <b>SKA</b> zijn de initialen van mijn kinderen. Bij PureSKA krijg je geen marketingpraatjes, maar eerlijk advies en items die ik zelf gebruik en van harte aanbeveel.</p>
+        <p class="unity" data-anim>Sluit je aan bij de PureSKA-familie en ontdek hoe makkelijk en fijn een bewuste levensstijl kan zijn. <a href="https://instagram.com/pure_ska" target="_blank" rel="noopener">Volg ons op Instagram →</a></p>
         <figure class="quote" data-anim id="quoteBox">
           <blockquote id="quoteText"></blockquote>
           <figcaption id="quoteName"></figcaption>
@@ -237,6 +254,15 @@
           <a class="btn btn-light" href="https://wa.me/31611372902" target="_blank" rel="noopener">App me via WhatsApp</a>
           <a class="btn btn-ghost-light" href="mailto:info@pureska.nl">info@pureska.nl</a>
         </div>
+        <div class="faq" data-anim>
+          <h3>Veelgestelde vragen</h3>
+          <details><summary>Wat kost verzending?</summary><p>€ 4,50 per bestelling. Vanaf € 70 verzenden we gratis. Voor 17:00 besteld is volgende dag verzonden (mits op voorraad).</p></details>
+          <details><summary>Hoe kan ik betalen? Moet ik een account maken?</summary><p>Je betaalt met iDEAL | Wero of Bancontact. Een account is niet nodig: je kunt gewoon doorgaan zonder account.</p></details>
+          <details><summary>Hoe lang doe ik met een shampoo bar?</summary><p>Een bar van ongeveer 65 g is goed voor zo'n 70 tot 80 wasbeurten en vervangt ongeveer 3 flessen shampoo. Bewaar hem droog op een zeepplankje met open bodem, dan gaat hij langer mee.</p></details>
+          <details><summary>Mijn haar voelt anders na de overstap. Klopt dat?</summary><p>Ja, dat is normaal. Stap je over van fles shampoo naar shampoo bars, dan kan je haar een overgangsperiode van 2 tot 4 weken hebben. Je haar went aan het ontbreken van siliconen en agressieve reinigers.</p></details>
+          <details><summary>Hoe maak ik mijn ramen schoon met Ha-Ra?</summary><p>Met enkel water en een druppel verzorgingsmiddel krijg je een glashelder resultaat zonder strepen. Twijfel je welke maat of welk product? <a href="https://wa.me/31611372902" target="_blank" rel="noopener">App me even</a>.</p></details>
+          <details><summary>Kan ik iets retourneren?</summary><p class="todo">Nog in te vullen door Angelique: het retourbeleid staat nu niet op pureska.nl.</p></details>
+        </div>
         <a class="blog-teaser" href="https://www.pureska.nl/blog" target="_blank" rel="noopener" data-anim>
           <small>Uit de blog · 11 okt 2026</small>
           <b>Waarom aluminiumvrije deodorant gebruiken?</b>
@@ -254,6 +280,8 @@
         <ul class="promises">
           <li>Gratis verzending vanaf € 70</li>
           <li>Voor 17:00 besteld, volgende dag verzonden (mits op voorraad)</li>
+          <li>Bestellen zonder account</li>
+          <li>Betalen met iDEAL | Wero of Bancontact</li>
         </ul>
         <p class="copy">© 2026 PureSKA: Natuurlijk, Puur, Liefdevol</p>
       </div>
@@ -304,13 +332,23 @@
       <p class="eyebrow" id="pCat"></p>
       <h3 id="pTitle"></h3>
       <p class="price" id="pPrice"></p>
-      <p id="pNote"></p>
-      <div class="p-ing"><small>Belangrijkste ingrediënten &amp; kenmerken</small><p id="pIng"></p></div>
       <div class="p-buy">
         <div class="qty"><button data-q="-1" aria-label="Minder">−</button><input id="pQty" value="1" inputmode="numeric" aria-label="Aantal"><button data-q="1" aria-label="Meer">+</button></div>
-        <button class="btn" id="pAdd">In winkelwagen</button>
+        <button class="btn btn-cta" id="pAdd">In winkelwagen</button>
       </div>
       <p class="p-ship" id="pShip"></p>
+      <ul class="p-trust"><li>Bestellen zonder account</li><li>iDEAL | Wero · Bancontact</li><li>Persoonlijk advies via <a href="https://wa.me/31611372902" target="_blank" rel="noopener">WhatsApp</a></li></ul>
+      <div class="p-why">
+        <small>Waarom het werkt</small>
+        <p id="pNote"></p>
+        <p class="p-k" id="pIng"></p>
+        <p class="p-extra" id="pExtra" hidden></p>
+      </div>
+      <details class="p-more" id="pHow" hidden><summary>Zo gebruik je een shampoo bar</summary>
+        <ol><li>Maak je handen en haar goed nat met warm water.</li><li>Wrijf de bar tussen je handen tot je schuim hebt, of wrijf direct met de bar over je natte haar.</li><li>Masseer het schuim in je haar en hoofdhuid, en spoel grondig uit.</li></ol>
+        <p>Tip: stap je voor het eerst over? Je haar kan een overgangsperiode van 2–4 weken hebben. Dat is normaal.</p>
+      </details>
+      <figure class="p-quote" id="pQuote" hidden><blockquote></blockquote><figcaption></figcaption></figure>
     </div>
   </div>
 </div>
@@ -327,11 +365,57 @@
   </div>
   <ul class="cart-items" id="cartItems"></ul>
   <div class="cart-foot">
-    <p class="total"><span>Subtotaal</span><b id="cartTotal">€ 0,00</b></p>
-    <button class="btn btn-block" id="checkout">Afrekenen</button>
+    <div class="upsell" id="upsell" hidden></div>
+    <p class="sub"><span>Subtotaal</span><span id="cartSub">€ 0,00</span></p>
+    <p class="sub"><span>Verzendkosten</span><span id="cartShip">€ 4,50</span></p>
+    <p class="total"><span>Totaal</span><b id="cartTotal">€ 0,00</b></p>
+    <button class="btn btn-cta btn-block" id="checkout">Afrekenen</button>
+    <p class="pay-note">Zonder account · iDEAL | Wero · Bancontact · voor 17:00 besteld, volgende dag verzonden</p>
     <p class="demo-note">Dit is een ontwerp: afrekenen is nog niet gekoppeld.</p>
   </div>
 </aside>
+
+<!-- ============ Keuzehulp ============ -->
+<div class="modal quiz" id="quiz" role="dialog" aria-modal="true" aria-labelledby="quizTitle" hidden>
+  <div class="modal-card quiz-card">
+    <button class="close" data-close="quiz" aria-label="Sluiten">×</button>
+    <div class="quiz-progress" aria-hidden="true"><span id="quizBar"></span></div>
+    <div class="quiz-body" id="quizBody"></div>
+  </div>
+</div>
+
+<!-- ============ Gratis overstapgids ============ -->
+<div class="modal guide" id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+  <div class="modal-card guide-card">
+    <button class="close" data-close="guide" aria-label="Sluiten">×</button>
+    <p class="eyebrow">Gratis gids</p>
+    <h3 id="guideTitle">Zo stap je over op een shampoo bar</h3>
+    <ol class="steps">
+      <li><b>Maak nat.</b> Maak je handen en haar goed nat met warm water.</li>
+      <li><b>Schuim op.</b> Wrijf de bar tussen je handen tot je schuim hebt, of wrijf direct met de bar over je natte haar.</li>
+      <li><b>Masseer &amp; spoel.</b> Masseer het schuim in je haar en hoofdhuid, en spoel grondig uit.</li>
+    </ol>
+    <p><b>Geef het even tijd.</b> Je haar kan een overgangsperiode van 2–4 weken hebben. Dat is normaal: je haar went aan het ontbreken van siliconen en agressieve reinigers.</p>
+    <p><b>Laat hem lang meegaan.</b> Bewaar de bar droog op een zeepplankje met open bodem. Zo haal je 70 tot 80 wasbeurten uit één bar.</p>
+    <div class="row">
+      <button class="btn btn-cta" data-shop="proef">Begin met een proefpakket · € 6,95</button>
+      <button class="btn-plus" data-quiz="haar">Of doe de <b>keuzehulp</b></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Bedankt (voorbeeld bevestiging) ============ -->
+<div class="modal thanks" id="thanks" role="dialog" aria-modal="true" aria-labelledby="thanksTitle" hidden>
+  <div class="modal-card thanks-card">
+    <button class="close" data-close="thanks" aria-label="Sluiten">×</button>
+    <p class="eyebrow">Voorbeeld van de bevestiging</p>
+    <h3 id="thanksTitle">Dankjewel<span id="thanksName"></span>! 💚</h3>
+    <p>Wat fijn dat je voor puur kiest. Ik pak je bestelling met liefde in. Voor 17:00 besteld? Dan gaat hij vandaag nog de deur uit (mits op voorraad).</p>
+    <p id="thanksTip"></p>
+    <p class="muted">Vragen over het gebruik? <a href="https://wa.me/31611372902" target="_blank" rel="noopener">App me gerust</a>, ik denk graag met je mee.</p>
+    <p class="demo-note">Dit is een ontwerp: er is niets besteld of betaald.</p>
+  </div>
+</div>
 
 <div class="scrim" id="scrim" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

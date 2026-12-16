@@ -18,6 +18,14 @@ python3 -m http.server 8080
 - **Shop-paneel** met het complete assortiment (222 producten), zoeken op naam/geur/ingrediënt, categorie-tabs en sorteren.
 - **Winkelwagen** met een balk die laat zien hoeveel je nog nodig hebt voor gratis verzending (vanaf € 70). Afrekenen is in dit ontwerp nog niet gekoppeld.
 
+## Consumentenpsychologie (december 2026)
+- Eén hoofdknop per scherm in een eigen contrastkleur, met een laagdrempelige tweede optie.
+- Keuzehulp (2–3 vragen) met persoonlijk advies en "Welkom terug, [naam]".
+- Drie pakketten met anker, lokkertje (los samenstellen) en een instap (proefpakket).
+- Verzendkosten, betaalmethodes en "bestellen zonder account" overal zichtbaar; mandje met totaal en suggesties tot gratis verzending.
+- FAQ, gratis overstapgids, echte klantreacties bij producten, voorbeeld-bevestiging na afrekenen.
+- Uitleg per principe: `docs/consumentenpsychologie.md`.
+
 ## Inhoud
 Alle teksten, productnamen, prijzen, foto's, reacties en contactgegevens komen van de huidige site pureska.nl (stand december 2026). Er is niets verzonnen. Productfoto's worden voorlopig rechtstreeks van de bestaande JouwWeb-afbeeldingsserver geladen.
 

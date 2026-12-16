@@ -12,6 +12,7 @@
 
   const IMG_BASE = 'https://primary.jwwb.nl/public/m/n/k/temp-oujpaouzzttwcrmkzzig/';
   const FREE_SHIPPING = 70;
+  const SHIPPING = 4.5; // verzendkosten op pureska.nl onder de € 70
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const img = (file, w = 600) => IMG_BASE + file + '?enable-io=true&width=' + w;
@@ -63,6 +64,9 @@
   const desktopMQ = matchMedia('(min-width: 961px) and (min-height: 600px)');
   let current = 0, lock = false, mode = '';
   const overlayOpen = () => !!document.querySelector('.shop.show, .modal.show, .cart.show');
+  let profile = {};
+  try { profile = JSON.parse(localStorage.getItem('pureska-profile')) || {}; } catch (_) { profile = {}; }
+  const saveProfile = () => localStorage.setItem('pureska-profile', JSON.stringify(profile));
 
   function setTheme(i) {
     const theme = scenes[i].dataset.theme;
@@ -258,12 +262,17 @@
   /* ==========================================================================
      Productkaart
      ========================================================================== */
+  // Wet van Weber / regel van 100: onder € 100 oogt een percentage groter, daarboven een bedrag.
+  function discountLabel(p) {
+    const save = p.o - p.p;
+    return p.o < 100 ? `-${Math.round(save / p.o * 100)}%` : `Bespaar ${euro(save)}`;
+  }
   function card(p, opts = {}) {
     const el = document.createElement('article');
     el.className = 'card';
     el.dataset.id = p.id;
     const alt = p.alt[0];
-    const sale = p.o ? `<span class="badge">-${Math.round((1 - p.p / p.o) * 100)}%</span>` : '';
+    const sale = p.o ? `<span class="badge sale">${discountLabel(p)}</span>` : '';
     const free = p.p >= FREE_SHIPPING ? `<span class="badge free">Gratis verzending</span>` : '';
     const extra = opts.badge ? `<span class="badge" style="background:#cfe3c6;color:#2f4b2c">${esc(opts.badge)}</span>` : '';
     el.innerHTML = `
@@ -380,7 +389,31 @@
   })();
 
   /* ---------- Scène 4: pakketten ---------- */
-  [22929905, 23711820, 23689748, 22929818, 23705020].forEach(id => $('#packGrid').appendChild(card(BY_ID[id])));
+  // Drie keuzes, anker eerst (hoogste prijs), het aanbevolen pakket in het midden en een
+  // laagdrempelige instap. "Los samenstellen" is het lokkertje (decoy): dezelfde inhoud, duurder.
+  (() => {
+    const pack = BY_ID[22929905], bar = BY_ID[24419574], cond = BY_ID[24431350], soap = BY_ID[24453026];
+    const los = bar.p + cond.p + soap.p;
+    const tiers = [
+      { cls: 'anchor', label: 'Los samenstellen', price: euro(los), list: [`Shampoo bar ${euro(bar.p)}`, `Conditioner bar ${euro(cond.p)}`, `Zeep ${euro(soap.p)}`], note: 'Alles los gekocht', btn: `<button class="btn btn-ghost btn-small" data-shop="shampoo">Zelf kiezen</button>` },
+      { cls: 'best', ribbon: 'Aanbevolen', label: pack.t, price: euro(pack.p), was: euro(pack.o), img: pack.img, list: ['Shampoo bar', 'Conditioner bar', 'Natuurlijke zeep', 'Kies zelf je geuren, of laat mij kiezen'], note: `Je bespaart ${euro(los - pack.p)} t.o.v. los kopen`, btn: `<button class="btn btn-cta" data-add="${pack.id}">In mandje</button>` },
+      { cls: 'entry', label: 'Eerst proberen', price: euro(6.95), list: ['Mini shampoo bar', 'Mini conditioner bar', 'Samen 10 tot 15 wasbeurten'], note: 'Kies je geur uit 8 duo\'s', btn: `<button class="btn btn-ghost btn-small" data-shop="proef">Kies je proefpakket</button>` },
+    ];
+    $('#tiers').innerHTML = tiers.map(t => `
+      <div class="tier ${t.cls}">
+        ${t.ribbon ? `<span class="ribbon">${t.ribbon}</span>` : ''}
+        ${t.img ? `<button class="tier-img" data-product="${pack.id}" aria-label="Bekijk ${esc(t.label)}"><img src="${img(t.img, 400)}" alt="" loading="lazy"></button>` : ''}
+        <b class="tier-name">${esc(t.label)}</b>
+        <p class="tier-price">${t.price}${t.was ? ` <s>${t.was}</s>` : ''}</p>
+        <ul>${t.list.map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+        <p class="tier-note">${esc(t.note)}</p>
+        ${t.btn}
+      </div>`).join('');
+  })();
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-add]');
+    if (a) addToCart(+a.dataset.add, 1, a);
+  });
 
   /* ---------- Scène 5: reacties (letterlijk van pureska.nl) ---------- */
   const QUOTES = [
@@ -388,6 +421,7 @@
     ['Eerst geprobeerd en nu al fan! Ik twijfelde eerst of deze shampoo bars en conditioner bars wel lekker zouden zijn, daarom besloot ik eerst een proefpakketje te bestellen. Ik ben helemaal overtuigd en mijn vervolgbestelling is gedaan.', 'Eveline Hendriks'],
     ['Ik kan niet genoeg zeggen over de uitstekende service die ik van PureSKA heb ontvangen. Angelique deed haar uiterste best om aan onze behoeften te voldoen en overtrof onze verwachtingen.', 'Een tevreden klant'],
     ['Wat een heerlijke producten! De zeep ruikt fantastisch, voelt zacht aan op mijn huid en gaat verrassend lang mee. Je merkt dat er aandacht is besteed aan de kwaliteit.', 'Eva Groen'],
+    ['De producten van PureSKA hebben mijn dagelijkse routine volledig veranderd. Ik ben zo blij met de natuurlijke schoonmaakmiddelen en de heerlijke huidverzorging. Een echte aanrader!', 'Lisa Martens'],
   ];
   let qi = 0;
   const qBox = $('#quoteBox');
@@ -419,6 +453,7 @@
   const state = { group: 'all', cat: null, q: '', sort: 'rec' };
 
   function openShop(key, ev, focusSearch) {
+    closeSimple();
     const isCat = !!CATS[key];
     state.group = isCat ? CATS[key].group : key;
     state.cat = isCat && CATS[key].group !== 'pakketten' ? key : null;
@@ -486,6 +521,7 @@
   function catLabel(p) { return p.c.map(k => CATS[k]?.name).filter(Boolean)[0] || ''; }
   function openProduct(id) {
     const p = BY_ID[id]; if (!p) return;
+    closeSimple();
     modalId = id;
     const imgs = [p.img, ...p.alt];
     $('#pImg').src = img(p.img, 900); $('#pImg').alt = p.t;
@@ -494,7 +530,18 @@
     $('#pTitle').textContent = p.t;
     $('#pPrice').innerHTML = euro(p.p) + (p.o ? `<s>${euro(p.o)}</s>` : '');
     $('#pNote').textContent = p.n;
-    $('#pIng').textContent = p.k || '—';
+    $('#pIng').textContent = p.k || '';
+    const isBar = p.c.some(c => ['shampoo', 'conditioner', 'proef'].includes(c));
+    const extra = p.c.includes('shampoo') ? 'Een bar van ± 65 g is goed voor 70 tot 80 wasbeurten en vervangt ongeveer 3 flessen shampoo. Sulfaatvrij, vegan en handgemaakt in Nederland.'
+      : p.c.includes('body') ? 'Elke body bar (120 g) vervangt 3 flessen douchegel.'
+      : p.c.includes('deo') ? 'Aluminiumvrij. Eén pot natuurlijke deodorantcrème gaat maandenlang mee.'
+      : '';
+    $('#pExtra').textContent = extra; $('#pExtra').hidden = !extra;
+    $('#pHow').hidden = !p.c.includes('shampoo') && !p.c.includes('proef');
+    $('#pHow').open = false;
+    const q = isBar ? QUOTES[1] : p.c.some(c => ['body', 'zeep'].includes(c)) ? QUOTES[3] : p.c.includes('deo') ? QUOTES[0] : CATS[p.c[0]]?.group === 'hara' ? QUOTES[4] : null;
+    $('#pQuote').hidden = !q;
+    if (q) { $('#pQuote blockquote').textContent = '“' + q[0] + '”'; $('#pQuote figcaption').textContent = q[1]; }
     $('#pQty').value = 1;
     updateShipHint();
     modal.hidden = false; showScrim();
@@ -514,7 +561,7 @@
   function updateShipHint() {
     const p = BY_ID[modalId]; if (!p) return;
     const left = FREE_SHIPPING - cartTotal() - (cart[modalId] ? 0 : p.p);
-    $('#pShip').textContent = (p.p >= FREE_SHIPPING || left <= 0 ? '🫧 Gratis verzending' : `🫧 Met dit product nog ${euro(left)} tot gratis verzending`) + ' · Voor 17:00 besteld, volgende dag verzonden (mits op voorraad).';
+    $('#pShip').innerHTML = (p.p >= FREE_SHIPPING || left <= 0 ? '🫧 <b>Gratis verzending</b>' : `🫧 Verzending ${euro(SHIPPING)} · met dit product nog <b>${euro(left)}</b> tot gratis verzending`) + '<br>Voor 17:00 besteld, volgende dag verzonden (mits op voorraad).';
   }
 
   /* ==========================================================================
@@ -540,7 +587,11 @@
     const left = FREE_SHIPPING - total;
     $('#shipText').innerHTML = total === 0 ? `Gratis verzending vanaf <b>${euro(FREE_SHIPPING)}</b>` : left > 0 ? `Nog <b>${euro(left)}</b> tot gratis verzending` : '🎉 Je bestelling wordt <b>gratis verzonden</b>';
     $('#shipBar').style.width = Math.min(100, total / FREE_SHIPPING * 100) + '%';
-    $('#cartTotal').textContent = euro(total);
+    const ship = total === 0 || total >= FREE_SHIPPING ? 0 : SHIPPING;
+    $('#cartSub').textContent = euro(total);
+    $('#cartShip').textContent = total === 0 ? '—' : ship ? euro(ship) : 'Gratis';
+    $('#cartTotal').textContent = euro(total + ship);
+    renderUpsell(total);
     const items = Object.entries(cart).filter(([id]) => BY_ID[id]);
     $('#cartItems').innerHTML = items.length ? items.map(([id, q]) => {
       const p = BY_ID[id];
@@ -548,6 +599,19 @@
         <div class="qty"><button data-cq="-1" aria-label="Minder">−</button><input value="${q}" readonly aria-label="Aantal"><button data-cq="1" aria-label="Meer">+</button></div></div>
         <span class="lp">${euro(p.p * q)}</span></li>`;
     }).join('') : `<li class="empty-cart">Je mandje is nog leeg.<br>Tijd voor iets puurs 🫧</li>`;
+  }
+  // Beloning: laat zien welk product de klant net over de drempel voor gratis verzending helpt.
+  function renderUpsell(total) {
+    const box = $('#upsell'), left = FREE_SHIPPING - total;
+    if (total === 0 || left <= 0 || left > 25) { box.hidden = true; return; }
+    const inCart = Object.keys(cart).map(Number);
+    const groups = new Set(inCart.flatMap(id => (BY_ID[id]?.c || []).map(c => CATS[c]?.group)));
+    const pick = PRODUCTS.filter(p => !inCart.includes(p.id) && p.p >= left && p.p < left + 15 && p.c.some(c => groups.has(CATS[c]?.group)))
+      .sort((a, b) => a.p - b.p).slice(0, 3);
+    if (!pick.length) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = `<p>Met één van deze bespaar je ${euro(SHIPPING)} verzendkosten:</p>` + pick.map(p =>
+      `<button class="up" data-add="${p.id}"><img src="${img(p.img, 120)}" alt=""><span>${esc(p.t)}</span><b>${euro(p.p)}</b></button>`).join('');
   }
   $('#cartItems').addEventListener('click', e => {
     const b = e.target.closest('[data-cq]'); if (!b) return;
@@ -557,7 +621,15 @@
     saveCart();
   });
   $('#openCart').addEventListener('click', () => { cartEl.hidden = false; showScrim(); requestAnimationFrame(() => cartEl.classList.add('show')); });
-  $('#checkout').addEventListener('click', () => toast('Dit is een ontwerp: afrekenen wordt later gekoppeld aan de webshop.'));
+  $('#checkout').addEventListener('click', () => {
+    if (!cartTotal()) { toast('Je mandje is nog leeg.'); return; }
+    closeAll('cart');
+    $('#thanksName').textContent = profile.name ? ', ' + profile.name : '';
+    const hasBar = Object.keys(cart).some(id => BY_ID[id]?.c.some(c => ['shampoo', 'proef'].includes(c)));
+    $('#thanksTip').textContent = hasBar ? 'Tip voor je eerste wasbeurt: geef je haar 2 tot 4 weken om te wennen aan een bar zonder siliconen. Na een paar weken vraag ik je graag hoe het bevalt.'
+      : 'Over een paar weken vraag ik je graag hoe het bevalt. Jouw ervaring helpt andere klanten kiezen.';
+    openModal('thanks');
+  });
   function flyBubble(from) {
     if (!from || reduceMotion) return;
     const a = from.getBoundingClientRect(), b = $('#openCart').getBoundingClientRect();
@@ -571,11 +643,141 @@
     ], { duration: 800, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = () => { f.remove(); const c = $('#openCart'); c.classList.remove('pulse'); c.offsetWidth; c.classList.add('pulse'); };
   }
 
+  /* ---------- Eenvoudige modals: keuzehulp, gids, bedankt ---------- */
+  const SIMPLE = ['quiz', 'guide', 'thanks'];
+  function closeSimple() { SIMPLE.forEach(m => $('#' + m).classList.contains('show') && hide($('#' + m))); }
+  function openModal(id) {
+    SIMPLE.forEach(m => m !== id && $('#' + m).classList.contains('show') && hide($('#' + m)));
+    const m = $('#' + id); m.hidden = false; showScrim();
+    requestAnimationFrame(() => m.classList.add('show'));
+    setTimeout(() => $('.close', m).focus(), 50);
+  }
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-guide]')) { openModal('guide'); return; }
+    const q = e.target.closest('[data-quiz]');
+    if (q) { closeMenu(); startQuiz(q.dataset.quiz); }
+  });
+  SIMPLE.forEach(id => $('#' + id).addEventListener('click', e => { if (e.target.id === id) closeAll(id); }));
+
+  /* ==========================================================================
+     Keuzehulp: kleine stappen (commitment), persoonlijk advies, onthoudt je naam
+     ========================================================================== */
+  const QUIZ = {
+    start: { q: 'Waar wil je mee beginnen?', sub: 'Eén klik per vraag. Je zit nergens aan vast.', opts: [
+      ['🏠', 'Een schoon huis', 'Sneller klaar, zonder strepen', 'huis'],
+      ['🫧', 'Mijn haar', 'Shampoo & conditioner bars', 'haar'],
+      ['🌿', 'Mijn huid & lichaam', 'Douchen, deo, gezicht, lippen', 'huid'],
+    ] },
+    huis: { q: 'Waar wil je vanaf?', sub: 'Kies wat je nu het meest ergert.', opts: [
+      ['🪟', 'Strepen op mijn ramen', '', { id: 24711495, why: 'De meest verkochte Ha-Ra raamreiniger. Je hebt enkel water en een druppel verzorgingsmiddel nodig.', alt: 'raam' }],
+      ['🧽', 'Vloeren die niet echt schoon worden', '', { id: 22929818, why: 'Het doordachte Ha-Ra vloersysteem reinigt tot diep in de poriën van de vloer, met minimale toevoeging van water.', alt: 'vloer' }],
+      ['🚿', 'Kalk en vuil in de badkamer', '', { id: 23689748, why: 'Perfect op elkaar afgestemde vezels en reinigers voor de badkamer. Zo begin je direct goed.', alt: 'sets' }],
+      ['✨', 'Doffe kranen, spiegels en kookplaat', '', { id: 23422967, why: 'Onmisbaar voor glanzende kranen, kookplaten en spiegels. Neemt vuil, vet en stof op zonder agressieve chemicaliën.', alt: 'doeken' }],
+      ['🚽', 'Een frisse wc zonder gedoe', '', { id: 23705020, why: 'Gewoon een tab in de wc. Een set van 52 stuks.', alt: 'middelen' }],
+    ] },
+    haar: { q: 'Wat wil je vooral voor je haar?', sub: 'Er is geen fout antwoord.', opts: [
+      ['💧', 'Droog of beschadigd haar herstellen', '', { id: 24418045, trial: 24464589, why: 'Hydrate & Repair: intensieve hydratatie met arganolie en drie plantaardige proteïnen.', alt: 'shampoo' }],
+      ['🌸', 'Meer volume', '', { id: 24419488, trial: 24465557, why: 'Bloemig-romige frangipanigeur voor volume, met rijst- en tarweproteïne.', alt: 'shampoo' }],
+      ['🤍', 'Mooi grijs of blond haar, zonder gele tonen', '', { id: 24419655, trial: 24464694, why: 'Echte lavendel en paarse pigmenten voor grijs en blond haar.', alt: 'shampoo' }],
+      ['🌱', 'Een gevoelige hoofdhuid', '', { id: 24419725, trial: 24464822, why: 'Voor een gevoelige hoofdhuid die niet zonder geur wil. CAPB-vrij, met kamillepoeder.', alt: 'shampoo' }],
+      ['💪', 'Haar dat dunner of zwakker wordt', '', { id: 24419324, trial: 24464589, why: 'Restore & Strength: castorolie, ghassoul klei en drie plantaardige proteïnen.', alt: 'shampoo' }],
+      ['🍃', 'Zo puur mogelijk, zonder parfum', '', { id: 24419719, trial: 24464822, why: 'De puurste bar: geen parfum, geen kleurstoffen, geen CAPB.', alt: 'shampoo' }],
+      ['🥥', 'Gewoon heerlijk ruiken', '', { id: 24419574, trial: 24464589, why: 'De populairste geur: tropisch en romig.', alt: 'shampoo' }],
+    ], next: 'ervaring' },
+    ervaring: { q: 'Heb je al eens een shampoo bar gebruikt?', sub: 'Dan weet ik waar je het beste kunt beginnen.', opts: [
+      ['👍', 'Ja, ik ben al om', 'Geef me meteen een hele bar', 'ja'],
+      ['🙂', 'Nee, nog nooit', 'Ik wil het eerst proberen', 'nee'],
+    ] },
+    huid: { q: 'Waar ben je naar op zoek?', sub: 'Kies wat het beste past.', opts: [
+      ['🧼', 'Douchen zonder plastic flessen', '', { id: 24454058, why: 'Zo voedend dat je bodylotion overbodig wordt. Elke body bar vervangt 3 flessen douchegel.', alt: 'body' }],
+      ['🌾', 'Iets heel milds voor een gevoelige huid', '', { id: 24463340, why: 'De mildste body bar: zonder parfum en kleurstoffen.', alt: 'body' }],
+      ['🌬️', 'Een deodorant zonder aluminium', '', { id: 24498957, why: 'Aluminiumvrije deodorantcrème. Eén pot gaat maandenlang mee.', alt: 'deo' }],
+      ['🍵', 'Mijn gezicht zuiveren', '', { id: 24540225, why: 'Pure klei die onzuiverheden mild verwijdert. Geen synthetische parfums, parabenen of microplastics.', alt: 'masker' }],
+      ['💋', 'Zachte lippen', '', { id: 24517762, why: 'Voedende plantaardige boters en oliën. Geen paraffine en geen minerale oliën.', alt: 'lip' }],
+    ] },
+  };
+  let qState = {};
+  function startQuiz(path) {
+    qState = { step: 0, hist: [], path: QUIZ[path] ? path : 'start' };
+    renderQuiz(qState.path);
+    openModal('quiz');
+  }
+  function renderQuiz(key) {
+    const s = QUIZ[key], body = $('#quizBody');
+    qState.key = key; qState.step++; qState.hist.push(key);
+    $('#quizBar').style.width = Math.min(90, qState.step * 28) + '%';
+    body.innerHTML = `
+      <p class="eyebrow">Keuzehulp · vraag ${qState.step}</p>
+      <h3 id="quizTitle">${s.q}</h3><p class="muted">${s.sub}</p>
+      <div class="quiz-opts">${s.opts.map((o, i) => `<button class="qopt" data-i="${i}"><span class="qi">${o[0]}</span><b>${o[1]}</b>${o[2] ? `<small>${o[2]}</small>` : ''}</button>`).join('')}</div>
+      ${qState.step > 1 ? '<button class="link back" data-back>← Terug</button>' : ''}`;
+    body.classList.remove('in'); body.offsetWidth; body.classList.add('in');
+  }
+  $('#quizBody').addEventListener('click', e => {
+    if (e.target.closest('[data-back]')) { qState.hist.pop(); qState.step -= 2; renderQuiz(qState.hist.pop()); return; }
+    const b = e.target.closest('.qopt'); if (!b) return;
+    const o = QUIZ[qState.key].opts[+b.dataset.i][3];
+    if (typeof o === 'string' && QUIZ[o]) { qState.path = o; renderQuiz(o); return; }
+    if (typeof o === 'object') qState.pick = o;
+    if (QUIZ[qState.key].next) { renderQuiz(QUIZ[qState.key].next); return; }
+    if (qState.key === 'ervaring') qState.trial = o === 'nee';
+    askName();
+  });
+  function askName() {
+    qState.step++;
+    $('#quizBar').style.width = '95%';
+    $('#quizBody').innerHTML = `
+      <p class="eyebrow">Laatste stap</p>
+      <h3 id="quizTitle">Hoe mag ik je noemen?</h3>
+      <p class="muted">Dan spreek ik je de volgende keer persoonlijk aan. Mag ook leeg blijven.</p>
+      <form class="quiz-name"><label class="sr" for="qName">Je voornaam</label><input id="qName" autocomplete="given-name" placeholder="Je voornaam (optioneel)" value="${esc(profile.name || '')}" maxlength="30">
+      <button class="btn btn-cta">Toon mijn advies</button></form>`;
+    $('.quiz-name').addEventListener('submit', e => {
+      e.preventDefault();
+      const n = $('#qName').value.trim();
+      if (n) profile.name = n.charAt(0).toUpperCase() + n.slice(1);
+      showResult();
+    });
+    setTimeout(() => $('#qName').focus(), 60);
+  }
+  function showResult() {
+    const pick = qState.pick, main = BY_ID[pick.id];
+    const rec = qState.trial && pick.trial ? BY_ID[pick.trial] : main;
+    profile.advice = rec.id; profile.alt = pick.alt; saveProfile(); renderResume();
+    $('#quizBar').style.width = '100%';
+    const hi = profile.name ? `${esc(profile.name)}, dit` : 'Dit';
+    $('#quizBody').innerHTML = `
+      <p class="eyebrow">Jouw persoonlijke advies</p>
+      <h3 id="quizTitle">${hi} past bij jou.</h3>
+      <div class="q-result">
+        <button class="q-img" data-product="${rec.id}"><img src="${img(rec.img, 500)}" alt="${esc(rec.t)}"></button>
+        <div>
+          <b class="q-name">${esc(rec.t)}</b>
+          <p class="q-price">${euro(rec.p)}${rec.o ? ` <s>${euro(rec.o)}</s>` : ''}</p>
+          <p>${esc(rec === main ? pick.why : 'Nog nooit een bar gebruikt? Begin met dit proefpakket: een mini shampoo bar én mini conditioner bar, samen 10 tot 15 wasbeurten. Bevalt het? Dan kies je daarna de hele bar.')}</p>
+          ${rec !== main ? `<p class="muted">Daarna aan te raden: <button class="link" data-product="${main.id}">${esc(main.t)}</button>. ${esc(pick.why)}</p>` : ''}
+          <div class="row"><button class="btn btn-cta" data-add="${rec.id}">In mandje</button>
+          <button class="btn-plus" data-shop="${pick.alt}">Bekijk <b>alternatieven</b></button></div>
+          <p class="q-ship">${rec.p >= FREE_SHIPPING ? '🫧 Gratis verzending' : `🫧 Verzending ${euro(SHIPPING)}, gratis vanaf ${euro(FREE_SHIPPING)}`} · <a href="https://wa.me/31611372902" target="_blank" rel="noopener">Twijfel? App me</a></p>
+        </div>
+      </div>`;
+  }
+  function renderResume() {
+    const p = BY_ID[profile.advice], box = $('#quizResume');
+    if (profile.name) $('#heroEyebrow').textContent = `Welkom terug, ${profile.name} 🫧`;
+    if (!p) return;
+    box.hidden = false;
+    box.innerHTML = `<img src="${img(p.img, 120)}" alt=""><span><small>Jouw advies</small>${esc(p.t)} · ${euro(p.p)}</span><button class="btn btn-cta btn-small" data-add="${p.id}">In mandje</button>`;
+  }
+  renderResume();
+
   /* ---------- Overlays sluiten ---------- */
   const scrim = $('#scrim');
   function showScrim() { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add('show')); }
   function hide(el) { el.classList.remove('show'); setTimeout(() => { if (!el.classList.contains('show')) el.hidden = true; }, 600); }
   function closeAll(which) {
+    if (SIMPLE.includes(which)) { hide($('#' + which)); maybeHideScrim(); return; }
+    if (!which) SIMPLE.forEach(m => $('#' + m).classList.contains('show') && hide($('#' + m)));
     if (!which || which === 'product') { if (modal.classList.contains('show')) { hide(modal); if (which) { maybeHideScrim(); return; } } }
     if (!which || which === 'cart') hide(cartEl);
     if (!which || which === 'shop') {
@@ -585,10 +787,10 @@
     maybeHideScrim();
   }
   function maybeHideScrim() {
-    setTimeout(() => { if (!modal.classList.contains('show') && !cartEl.classList.contains('show')) { scrim.classList.remove('show'); setTimeout(() => (scrim.hidden = !scrim.classList.contains('show') ? true : scrim.hidden), 400); } }, 0);
+    setTimeout(() => { if (!document.querySelector('.modal.show') && !cartEl.classList.contains('show')) { scrim.classList.remove('show'); setTimeout(() => (scrim.hidden = !scrim.classList.contains('show') ? true : scrim.hidden), 400); } }, 0);
   }
   document.addEventListener('click', e => { const c = e.target.closest('[data-close]'); if (c) closeAll(c.dataset.close); });
-  scrim.addEventListener('click', () => { closeAll('product'); closeAll('cart'); });
+  scrim.addEventListener('click', () => { closeAll('product'); closeAll('cart'); SIMPLE.forEach(m => closeAll(m)); });
   modal.addEventListener('click', e => { if (e.target === modal) closeAll('product'); });
 
   /* ---------- Toast ---------- */
