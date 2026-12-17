@@ -271,7 +271,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: roun
 /* ---------- Webshop-pagina ---------- */
 .shop { padding-block: var(--s-24) var(--s-96); min-height: 70vh; }
 .crumbs { display: flex; gap: var(--s-8); align-items: center; font-size: var(--fs-14); color: var(--muted); margin-bottom: var(--s-24); }
-.shop-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-24); flex-wrap: wrap; margin-bottom: var(--s-40); }
+.shop-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-24); margin-bottom: var(--s-40); }
 .shop-head h1 { font-size: var(--fs-40); margin-bottom: var(--s-8); }
 .shop-intro { color: var(--muted); margin: 0; }
 .shop-tools { display: flex; gap: var(--s-8); }

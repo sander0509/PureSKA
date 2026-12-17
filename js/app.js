@@ -101,7 +101,7 @@
     if (!el.naturalWidth) return;
     const r = ratio(el);
     const always = el.closest('.p-main, .p-thumbs, [data-fit="contain"]');
-    const contain = !!always || r > 1.1;
+    const contain = !!always || (r > 1.1 && !el.closest('[data-fit="cover"]'));
     el.classList.toggle('fit-contain', contain);
     el.classList.toggle('landscape', contain && r > 1.1);
     maybeSwap(el.closest('.photo'));
@@ -218,6 +218,12 @@
     const save = p.o - p.p;
     return p.o < 100 ? `-${Math.round(save / p.o * 100)}%` : `Bespaar ${euro(save)}`;
   }
+  // Uitzonderingen per categorie (kwaliteitscontrole fase 3): koord/labels nooit afsnijden, brede sfeerfoto's wel vullen
+  function fitFor(p) {
+    if (p.c.includes('olie') || /zeepzak/i.test(p.t)) return 'contain';
+    if (p.c.includes('proef') || (p.c.includes('accessoires') && /plank/i.test(p.t))) return 'cover';
+    return '';
+  }
   function card(p, opts = {}) {
     const el = document.createElement('article');
     el.className = 'card';
@@ -228,7 +234,7 @@
     el.innerHTML = `
       ${badge}
       <button class="media" aria-label="Bekijk ${esc(p.t)}">
-        ${photo(p.img, alt, 600, p.t, p.c.includes('olie') ? 'contain' : '')}
+        ${photo(p.img, alt, 600, p.t, fitFor(p))}
       </button>
       <div class="body">
         <button class="name">${esc(p.t)}</button>
